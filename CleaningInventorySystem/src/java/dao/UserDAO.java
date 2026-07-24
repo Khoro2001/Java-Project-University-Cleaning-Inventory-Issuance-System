@@ -14,7 +14,7 @@ import java.sql.*;
  */
 public class UserDAO {
     public boolean existsByUsernameOrEmail(String username, String email) throws SQLException {
-        String sql = "SELECT COUNT(*) FROM users WHERE userename=? OR email=?";
+        String sql = "SELECT COUNT(*) FROM users WHERE username=? OR email=?";
         try (Connection conn = DBConnection.getConnection();
             PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, username);
@@ -30,9 +30,9 @@ public class UserDAO {
         try(Connection conn = DBConnection.getConnection();
             PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, user.getUsername());
-            ps.setString(1, user.getEmail());
-            ps.setString(1, user.getPassword());
-            ps.setString(1, user.getRole());
+            ps.setString(2, user.getEmail());
+            ps.setString(3, user.getPassword());
+            ps.setString(4, user.getRole());
             return ps.executeUpdate() > 0;
         }
     }
