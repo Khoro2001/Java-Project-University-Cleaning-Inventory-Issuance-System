@@ -1,13 +1,14 @@
-<%-- 
-    Document   : dashboard
-    Created on : 23 Jul 2026
-    Author     : Kutlwano Setlhare
---%>
+
 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 
-
+<%
+    if (session == null || session.getAttribute("user") == null) {
+        response.sendRedirect("index.jsp");
+        return;
+    }
+%>
 
 <!DOCTYPE html>
 <html>
@@ -15,17 +16,16 @@
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <title>Dashboard - UniClean</title>
         
-        
+        <!-- Font Awesome Icons -->
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
         
-        
+        <!-- Google Fonts -->
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
         
-        
+        <!-- Chart.js -->
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
         
         <style>
-            
             * { margin: 0; padding: 0; box-sizing: border-box; }
             body { 
                 font-family: 'Inter', sans-serif; 
@@ -34,7 +34,6 @@
                 line-height: 1.6;
             }
             
-            /* ===== NAVIGATION ===== */
             .navbar {
                 background: linear-gradient(135deg, #1a365d 0%, #2d3748 100%);
                 padding: 0 30px;
@@ -131,10 +130,8 @@
             }
             .btn-logout:hover { background: rgba(239, 68, 68, 0.25); color: #fff; }
             
-            /* ===== MAIN CONTAINER ===== */
             .main-container { max-width: 1400px; margin: 0 auto; padding: 24px 30px 60px; }
             
-            /* ===== PAGE HEADER ===== */
             .page-header {
                 display: flex;
                 justify-content: space-between;
@@ -173,7 +170,6 @@
             }
             .date-time i { color: #4F46E5; }
             
-            /* ===== STATS CARDS ===== */
             .stats-grid {
                 display: grid;
                 grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -225,7 +221,6 @@
             .stat-trend { font-size: 0.8rem; color: #6b7280; display: flex; align-items: center; gap: 4px; }
             .stat-trend .fa-arrow-up { color: #10B981; }
             
-            /* ===== CHARTS ===== */
             .charts-row {
                 display: grid;
                 grid-template-columns: 2fr 1fr;
@@ -257,7 +252,6 @@
             .chart-header h3 i { color: #4F46E5; }
             .chart-body { height: 260px; position: relative; }
             
-            /* ===== ALERTS ===== */
             .alerts-section {
                 background: #fff;
                 border-radius: 16px;
@@ -330,7 +324,6 @@
             .alert-details strong { color: #4b5563; }
             .alert-actions { display: flex; gap: 8px; flex-shrink: 0; }
             
-            /* ===== QUICK ACTIONS ===== */
             .quick-actions {
                 background: #fff;
                 border-radius: 16px;
@@ -372,7 +365,6 @@
             .quick-action-card i { font-size: 2rem; color: #4F46E5; margin-bottom: 8px; }
             .quick-action-card span { font-weight: 500; font-size: 0.85rem; text-align: center; }
             
-            /* ===== BUTTONS ===== */
             .btn {
                 display: inline-flex;
                 align-items: center;
@@ -393,7 +385,6 @@
             .btn-outline:hover { background: #f9fafb; }
             .btn-sm { padding: 4px 12px; font-size: 0.8rem; }
             
-            /* ===== FOOTER ===== */
             .footer {
                 background: #1f2937;
                 color: #9ca3af;
@@ -408,7 +399,6 @@
             .footer-divider { margin: 0 12px; color: #4b5563; }
             .footer-version { margin-top: 8px; font-size: 0.8rem; color: #6b7280; }
             
-            /* ===== RESPONSIVE ===== */
             @media (max-width: 1024px) { .charts-row { grid-template-columns: 1fr; } }
             @media (max-width: 768px) {
                 .navbar { padding: 0 16px; }
@@ -664,13 +654,11 @@
 
         <!-- ===== SCRIPTS ===== -->
         <script>
-            // Toggle Mobile Menu
             function toggleMenu() {
                 var menu = document.getElementById('navbarMenu');
                 menu.classList.toggle('active');
             }
 
-            // Update Date/Time
             function updateDateTime() {
                 const now = new Date();
                 const options = { 
@@ -686,9 +674,7 @@
             updateDateTime();
             setInterval(updateDateTime, 1000);
 
-            // Charts
             document.addEventListener('DOMContentLoaded', function() {
-                // Line Chart
                 const ctx1 = document.getElementById('issuanceChart');
                 if (ctx1) {
                     new Chart(ctx1, {
@@ -721,7 +707,6 @@
                     });
                 }
 
-                // Doughnut Chart
                 const ctx2 = document.getElementById('materialChart');
                 if (ctx2) {
                     new Chart(ctx2, {
@@ -754,7 +739,6 @@
                 }
             });
 
-            // Refresh Alerts
             function refreshAlerts() {
                 const btn = event.target.closest('button');
                 btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Refreshing...';
