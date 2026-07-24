@@ -7,13 +7,7 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 
-<%
-    // Check if user is logged in (Member 1's session)
-    if (session == null || session.getAttribute("user") == null) {
-        response.sendRedirect("index.jsp");
-        return;
-    }
-%>
+
 
 <!DOCTYPE html>
 <html>
@@ -21,17 +15,17 @@
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <title>Dashboard - UniClean</title>
         
-        <!-- Font Awesome Icons -->
+        
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
         
-        <!-- Google Fonts -->
+        
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
         
-        <!-- Chart.js -->
+        
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
         
         <style>
-            /* ===== RESET & BASE ===== */
+            
             * { margin: 0; padding: 0; box-sizing: border-box; }
             body { 
                 font-family: 'Inter', sans-serif; 
